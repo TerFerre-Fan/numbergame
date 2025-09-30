@@ -1,15 +1,20 @@
 // JavaScript Document
 let randomNumber = null;
+let user = null;
+var winners = ["no user", "no user", "no user"];
+let tries = 3;
 
 function askname(){
-let name = prompt("what's your name?");
-if (name != null){
-	alert("hello "+ name);
-} else {
-	alert("blud didn't do shi");
+user = prompt("what's your name?");
+if (user != null){
+	alert("hello "+ user);
+} //else if (user == ""){
+	//alert("please type your name");
+	//askname();}
+else {
+	alert("please type your name");
+	askname();
 }
-
-
 }
 
 
@@ -20,35 +25,42 @@ function generateRandomNumber(){
 
 
 function submitnumber(){
-	return document.getElementById("inputnumber").value;
-
+	let guessedNumber = document.getElementById("inputnumber").value;
+	comparenumbers(guessedNumber);
 }
 
-function tries(){
-
+function livesleft(){
+//tries -1;
 }
 
-function comparenumbers(){
-	if(submitnumber() == randomNumber){
+function comparenumbers(guessedNumber){
+	if(guessedNumber == randomNumber){
 		alert("You win!");
+		winners.push(user);
+		winners.shift();
+		console.log(winners);
+		
+		startGame();
 	}
 	else{
 		alert("Wrong! You lose one life.");
-		document.getElementById("life").textContent=("lives:" + (tries))
+		//function livesleft();
+		document.getElementById("life").textContent=("Lives:" + (tries));
 	}
 }
 
 function lose(){
-	
+	alert("you lost :(");
+	startGame();
 }
 
 function startGame(){
 	askname();
 	generateRandomNumber();
+	console.log(randomNumber);
 }
 
-document.addEventListener("DOMContentLoaded", function(){
+document.addEventListener("DOMContentLoaded", function(){//start on html/dom loaded
 	startGame();
-});
+})
 
-console.log(randomNumber());
