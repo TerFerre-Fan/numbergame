@@ -6,22 +6,18 @@
 
 let randomNumber = null;
 let user = null;
-var winners = ["", "", ""];
+var winners = [];
 let tries = 3;
 
 function askname(){
-user = prompt("what's your name?");
+user = prompt("What's your name?");
 if (user != null){
-	alert("hello "+ user);
-} /*else if (user == ""){
-	alert("please type your name");
-	askname();}*/
-else {
-	alert("please type your name");
+	alert("Hello "+ user);
+}else {
+	alert("Please type your name");
 	askname();
 }
 }
-
 
 
 function generateRandomNumber(){
@@ -40,9 +36,11 @@ function livesleft() {
 
 function comparenumbers(guessedNumber){
 	if(guessedNumber == randomNumber){
-		alert("You win!");
+		alert("You win! You guessed the right number");
+		if (winners.length >= 3) {
+			winners.shift();
+		}
 		winners.push(user);
-		winners.shift();
 		document.getElementById("winners").textContent=(winners).join(", ");
 		console.log(winners);
 		startGame();
@@ -53,11 +51,10 @@ function comparenumbers(guessedNumber){
 		alert("Wrong! You lose one life.");
 		document.getElementById("life").textContent=("Lives: " + (tries));
 	} else {
-		alert("you lost :( better luck next time!");
+		alert("You lost :( Better luck next time!");
 		startGame();
 	}
 }
-
 
 
 function startGame(){
